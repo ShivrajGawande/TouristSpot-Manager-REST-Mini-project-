@@ -1,0 +1,47 @@
+package com.shivraj.entity;
+
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+import jakarta.persistence.Version;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Table
+@Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Data
+public class TouristSpot {
+	
+	@Id
+	@SequenceGenerator(initialValue = 100,allocationSize = 1,name = "TouristSpotSeq" )
+	@GeneratedValue(strategy = GenerationType.SEQUENCE,generator = "TouristSpotSeq")
+	@Column(name="TsID")
+	private Integer id;
+	@Column(name="TsName",length = 30)
+	private String name;
+	@Column(name="TsCity",length = 30)
+	private String city;
+	@Column(name="TsType",length = 30)
+	private String type;
+	@Column(name="TsRating")
+	private Double  rating;
+	
+	@CreationTimestamp
+	private LocalDateTime createdAt;
+	@UpdateTimestamp
+	private LocalDateTime updatedAt;
+	@Version
+	private Integer totalUpdateCount;
+	
+}
